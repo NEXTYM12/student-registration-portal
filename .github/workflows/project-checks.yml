@@ -21,7 +21,7 @@ jobs:
         run: |
           find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Validate Nigerian locations JSON
-        run: python -m json.tool data/states-lga.json > /dev/null
+        run: python -m json.tool data/states-localgovts.json > /dev/null
       - name: Check required project files
         run: |
           test -f index.php
