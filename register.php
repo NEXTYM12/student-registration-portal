@@ -8,10 +8,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($fields as $field) $old[$field] = trim((string) ($_POST[$field] ?? ''));
     if ($old['first_name'] === '' || $old['last_name'] === '') $errors[] = 'First name and last name are required.';
     if (!filter_var($old['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'Enter a valid email address.';
-    if ($old['date_of_birth'] === '' || strtotime($old['date_of_birth']) === false || $old['date_of_birth'] > date('Y-m-d')) $errors[] = 'Enter a valid date of birth that is not in the future.';
+    $birthDate = DateTime::createFromFormat('Y-m-d', $old['date_of_birth']);
+    if (!$birthDate || $birthDate->format('Y-m-d') !== $old['date_of_birth'] || $old['date_of_birth'] > date('Y-m-d')) $errors[] = 'Enter a valid date of birth that is not in the future.';
     if (!in_array($old['gender'], ['Male','Female','Other'], true)) $errors[] = 'Choose a valid gender.';
     if ($old['phone_number'] === '' || !preg_match('/^[0-9+() .-]{7,30}$/', $old['phone_number'])) $errors[] = 'Enter a valid phone number.';
     foreach (['address','state_of_origin','local_government','next_of_kin'] as $field) if ($old[$field] === '') $errors[] = ucfirst(str_replace('_',' ',$field)) . ' is required.';
+    $locationFile = __DIR__ . '/data/states-lga.json';
+    $locations = is_file($locationFile) ? json_decode((string) file_get_contents($locationFile), true) : null;
+    if (!is_array($locations) || !isset($locations[$old['state_of_origin']]) || !in_array($old['local_government'], $locations[$old['state_of_origin']], true)) $errors[] = 'Choose a valid local government area belonging to the selected state.';
     if ($old['jamb_score'] === '' || filter_var($old['jamb_score'], FILTER_VALIDATE_INT) === false || (int)$old['jamb_score'] < 0 || (int)$old['jamb_score'] > 400) $errors[] = 'JAMB score must be a whole number from 0 to 400.';
     if (!$errors) {
         try {
