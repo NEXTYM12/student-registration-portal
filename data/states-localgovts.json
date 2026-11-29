@@ -342,28 +342,6 @@
       ]
     },
     {
-      "state": "Enugu State",
-      "local": [
-        "Aninri",
-        "Awgu",
-        "Enugu East",
-        "Enugu North",
-        "Enugu South",
-        "Ezeagu",
-        "Igbo Etiti",
-        "Igbo Eze North",
-        "Igbo Eze South",
-        "Isi Uzo",
-        "Nkanu East",
-        "Nkanu West",
-        "Nsukka",
-        "Oji River",
-        "Udenu",
-        "Udi",
-        "Uzo Uwani"
-      ]
-    },
-    {
       "state": "FCT",
       "local": [
         "Abaji",
@@ -593,6 +571,32 @@
         "Wasagu/Danko",
         "Yauri",
         "Zuru"
+      ]
+    },
+    {
+      "state": "Kogi State",
+      "local": [
+        "Adavi",
+        "Ajaokuta",
+        "Ankpa",
+        "Bassa",
+        "Dekina",
+        "Ibaji",
+        "Idah",
+        "Igalamela-Odolu",
+        "Ijumu",
+        "Kabba/Bunu",
+        "Kogi",
+        "Lokoja",
+        "Mopa-Muro",
+        "Ofu",
+        "Ogori/Magongo",
+        "Okehi",
+        "Okene",
+        "Olamaboro",
+        "Omala",
+        "Yagba East",
+        "Yagba West"
       ]
     },
     {
