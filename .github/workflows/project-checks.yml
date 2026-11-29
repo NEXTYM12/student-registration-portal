@@ -1,0 +1,31 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  php-and-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, fileinfo
+      - name: Check PHP syntax
+        run: |
+          find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate Nigerian locations JSON
+        run: python -m json.tool data/states-lga.json > /dev/null
+      - name: Check required project files
+        run: |
+          test -f index.php
+          test -f register.php
+          test -f dashboard.php
+          test -f view.php
+          test -f database/student_portal.sql
