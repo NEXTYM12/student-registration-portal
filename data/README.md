@@ -1,0 +1,1 @@
+The registration form loads states-lga.json locally and does not need an external API. The bundled mapping is adapted from temikeezy/nigeria-geojson-data (MIT License): https://github.com/temikeezy/nigeria-geojson-data. The Drive JSON in the course brief was inaccessible to this build environment; replace the bundled file with the lecturer's exact dataset if necessary.
