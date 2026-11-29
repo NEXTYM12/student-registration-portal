@@ -201,7 +201,11 @@
         "Magumeri",
         "Maiduguri",
         "Marte",
-        "Mobbar"
+        "Mobbar",
+        "Monguno",
+        "Ngala",
+        "Nganzai",
+        "Shani"
       ]
     },
     {
@@ -518,9 +522,9 @@
         "Baure",
         "Bindawa",
         "Charanchi",
+        "Dan Musa",
         "Dandume",
         "Danja",
-        "Dan Musa",
         "Daura",
         "Dutsi",
         "Dutsin Ma",
@@ -540,6 +544,7 @@
         "Mani",
         "Mashi",
         "Matazu",
+        "Musawa",
         "Rimi",
         "Sabuwa",
         "Safana",
@@ -723,12 +728,13 @@
       "local": [
         "Akoko North-East",
         "Akoko North-West",
-        "Akoko South-West",
         "Akoko South-East",
+        "Akoko South-West",
         "Akure North",
         "Akure South",
         "Ese Odo",
         "Idanre",
+        "Ifedore",
         "Ilaje",
         "Ile Oluji/Okeigbo",
         "Irele",
