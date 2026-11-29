@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$validLocation) $errors[] = 'Choose a valid local government area belonging to the selected state.';
     if ($old['jamb_score'] === '' || filter_var($old['jamb_score'], FILTER_VALIDATE_INT) === false || (int)$old['jamb_score'] < 0 || (int)$old['jamb_score'] > 400) $errors[] = 'JAMB score must be a whole number from 0 to 400.';
     if (!$errors) {
+        $imagePath = null;
         try {
             $imagePath = upload_profile_image($_FILES['profile_image'] ?? []);
             $sql = 'INSERT INTO students (profile_image,first_name,middle_name,last_name,email,date_of_birth,gender,phone_number,address,state_of_origin,local_government,next_of_kin,jamb_score) VALUES (:image,:first,:middle,:last,:email,:dob,:gender,:phone,:address,:state,:lga,:kin,:score)';
@@ -35,6 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             set_flash('success','Student registration submitted successfully. The record is now available on the dashboard.');
             header('Location: register.php'); exit;
         } catch (PDOException $exception) {
+            if ($imagePath !== null) {
+                $savedImage = __DIR__ . '/' . $imagePath;
+                if (is_file($savedImage)) unlink($savedImage);
+            }
             $errors[] = $exception->getCode() === '23000' ? 'That email address is already registered.' : 'The record could not be saved. Check the database setup.';
         } catch (RuntimeException $exception) { $errors[] = $exception->getMessage(); }
     }
