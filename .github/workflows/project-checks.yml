@@ -12,20 +12,55 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: pdo_mysql, fileinfo
+
       - name: Check PHP syntax
         run: |
           find . -type f -name '*.php' -print0 | xargs -0 -n1 php -l
-      - name: Validate Nigerian locations JSON
-        run: python -m json.tool data/states-localgovts.json > /dev/null
+
+      - name: Validate location dataset
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("data/states-localgovts.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          states = data.get("states")
+          assert isinstance(states, list), "Expected a states array"
+          assert len(states) == 37, f"Expected 37 state/FCT entries, found {len(states)}"
+
+          state_names = []
+          total_lgas = 0
+          for entry in states:
+              assert isinstance(entry, dict), "Each state entry must be an object"
+              name = entry.get("state")
+              lgas = entry.get("local")
+              assert isinstance(name, str) and name.strip(), "State name is missing"
+              assert isinstance(lgas, list) and lgas, f"LGAs missing for {name}"
+              assert all(isinstance(lga, str) and lga.strip() for lga in lgas), f"Invalid LGA in {name}"
+              assert len(lgas) == len(set(lgas)), f"Duplicate LGA in {name}"
+              state_names.append(name)
+              total_lgas += len(lgas)
+
+          assert len(state_names) == len(set(state_names)), "Duplicate state names found"
+          assert total_lgas == 774, f"Expected 774 LGAs, found {total_lgas}"
+          print(f"Validated {len(state_names)} state/FCT entries and {total_lgas} LGAs.")
+          PY
+
       - name: Check required project files
         run: |
           test -f index.php
           test -f register.php
           test -f dashboard.php
           test -f view.php
+          test -f config/database.php
           test -f database/student_portal.sql
+          test -f data/states-localgovts.json
+          test -f assets/js/app.js
+          test -f assets/css/style.css
